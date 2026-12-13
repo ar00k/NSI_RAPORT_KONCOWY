@@ -171,11 +171,11 @@ Plik zawiera 14 testów: 8 przechodzi, a 6 jest oznaczonych `pytest.mark.xfail`,
   ),
 ) <rozbieznosci>
 
-Dwie z tych rozbieżności zestaw strukturalny utrwalił jako poprawne: test przelewu na brakujące konto oczekuje `KeyError`, a test historii porównuje wynik z listą bez dat granicznych. Testy pisane pod kod zielono potwierdzają to, co kod robi, a nie to, co powinien.
+Dwie z tych rozbieżności zestaw strukturalny utrwalił jako poprawne: test przelewu na brakujące konto oczekuje `KeyError`, a test historii porównuje wynik z listą bez dat granicznych. Oba testy pisaliśmy na podstawie kodu, więc sprawdzają jego obecne zachowanie, a nie wymagania z dokumentacji.
 
 == Obciążenie i współbieżność
 
-Testy w `tests/lab5/` sprawdzają dwie rzeczy, których test pojedynczego wywołania nie widzi. Test współbieżności uruchamia 1000 wątków, które po wspólnej barierze wpłacają po 10 na jedno konto, i oczekuje salda 10 000. `wplac` zmienia saldo bez blokady (`przelew` blokadę bierze). Test powtórzony 20 razy przeszedł 20 razy, za każdym razem z saldem 10 000. Rozjazdu nie zaobserwowaliśmy, ale brak blokady nie znika: przełączanie wątków jest niedeterministyczne, a krótka seria nie dowodzi poprawności.
+Testy w `tests/lab5/` sprawdzają dwie rzeczy, których test pojedynczego wywołania nie widzi. Test współbieżności uruchamia 1000 wątków, które po wspólnej barierze wpłacają po 10 na jedno konto, i oczekuje salda 10 000. `wplac` zmienia saldo bez blokady (`przelew` blokadę bierze). Test powtórzony 20 razy przeszedł 20 razy, za każdym razem z saldem 10 000. Rozjazdu salda nie zaobserwowaliśmy. Brak blokady nadal jest usterką, bo przełączanie wątków jest niedeterministyczne i seria 20 przebiegów nie dowodzi poprawności.
 
 Test obciążenia wykonuje milion wpłat po 1 na jedno konto, raz w pętli, raz w 10 wątkach. Wyniki są w tabeli #odnosnik(<obciazenie>). Dziesięć wątków nie skraca czasu wyraźnie, bo interpreter w danej chwili wykonuje kod bajtowy jednego wątku.
 
@@ -197,9 +197,9 @@ Radon 6.0.1 policzył dla `API.py` 25 bloków o średniej złożoności cyklomat
 
 Pylint 4.1.4 ocenił plik na 8,58/10 (24 uwagi), flake8 7.5.0 zgłosił 9 uwag. Zasadne okazały się: brak docstringów (14), zbędne `pass` w klasach wyjątków (3) i f-string bez podstawienia (`W1309`/`F541`, wiersze 127 i 190). Ten ostatni to ta sama usterka, którą na zajęciach nr 1 pokazała awaria nr 13: podwójna klamra w `f"Konto {{numer}} juz istnieje"` wstawia do komunikatu dosłowny tekst `{numer}`. Pozostałe uwagi (nazwa modułu, długość linii, nieużywane argumenty atrapy procesora, za mało metod publicznych) uznaliśmy za fałszywe alarmy.
 
-Przegląd kodu znalazł to, czego narzędzia nie widzą: cel przelewu czytany wprost ze słownika (`self.konta[numer_do]`, stąd `KeyError`), otwarty warunek `od < data_operacji < do` w `historia_w_okresie`, brak `isinstance` w `wyplac`, `przelew` i `przelew_zewnetrzny` oraz zapis salda poza `self._lock` we `wplac` i `wyplac`. Są to te same miejsca co w tabeli #odnosnik(<rozbieznosci>) i w teście współbieżności.
+Przy przeglądzie kodu znaleźliśmy miejsca, których narzędzia nie zgłosiły: cel przelewu czytany wprost ze słownika (`self.konta[numer_do]`, stąd `KeyError`), otwarty warunek `od < data_operacji < do` w `historia_w_okresie`, brak `isinstance` w `wyplac`, `przelew` i `przelew_zewnetrzny` oraz zapis salda poza `self._lock` we `wplac` i `wyplac`. Są to te same miejsca co w tabeli #odnosnik(<rozbieznosci>) i w teście współbieżności.
 
-Metody o złożoności 5, `wyplac` i `przelew`, rzeczywiście sprawiały problemy w testach: przetrwałe mutanty progów i rozbieżności typu kwoty. Ale `historia_w_okresie` ma złożoność 3, a jej usterka to jeden zły operator. Złożoność liczy decyzje w kodzie i nie odróżnia warunku poprawnego od błędnego.
+Metody o złożoności 5, `wyplac` i `przelew`, sprawiały problemy także w testach, bo dotyczyły ich przetrwałe mutanty progów i rozbieżności typu kwoty. Z kolei `historia_w_okresie` ma złożoność 3, a jej usterka to jeden zły operator. Złożoność liczy decyzje w kodzie i nie odróżnia warunku poprawnego od błędnego.
 
 = Automatyzacja: pipeline CI
 
@@ -251,7 +251,7 @@ Do 32 usterek ze wspólnego zbioru `docs/laby/usterki_historyczne.csv` dopasowal
   [Skumulowana liczba usterek i dopasowana krzywa Goel-Okumoto],
 ) <wykres>
 
-Model przy 52,65 h daje 31,1 usterki wobec 32 zaobserwowanych, więc dobrze opisuje dane. Asymptota $N$ = 48,4 leży wyraźnie nad ostatnim punktem, a krzywa nadal rośnie. Do znalezienia zostaje około 16 usterek, jedna trzecia oszacowania. Interpretacja: testowania nie można uznać za zakończone, bo wydanie w tym momencie zostawiłoby według modelu kilkanaście defektów. Dopasowanie stoi na wspólnym zbiorze historycznym. Nasz wariant C ma za mało usterek (trzy w sesji eksploracyjnej, sześć rozbieżności w testach funkcjonalnych), żeby krzywa odwzorowała trend, a nie szum.
+Model przy 52,65 h daje 31,1 usterki wobec 32 zaobserwowanych, więc dobrze opisuje dane. Asymptota $N$ = 48,4 leży wyraźnie nad ostatnim punktem, a krzywa nadal rośnie. Do znalezienia zostaje około 16 usterek, jedna trzecia oszacowania. Na tej podstawie nie uznajemy testowania za zakończone, bo według modelu w systemie zostałoby jeszcze kilkanaście usterek. Dopasowanie wykonaliśmy na wspólnym zbiorze historycznym. Nasz wariant C ma za mało usterek (trzy w sesji eksploracyjnej, sześć rozbieżności w testach funkcjonalnych), żeby krzywa odwzorowała trend, a nie szum.
 
 == Retry z exponential backoff
 
@@ -315,11 +315,11 @@ Tabela #odnosnik(<macierz>) zestawia usterki i słabe miejsca SUT z technikami, 
   )),
 ) <macierz>
 
-Najważniejszy wniosek z semestru: *wysokie pokrycie nie świadczy o poprawności*. Od zajęć nr 4 zestaw ma 99,2% pokrycia gałęzi i 84% mutation score, a mimo to dwie usterki znalezione w pierwszej godzinie sesji eksploracyjnej były w nim zapisane jako zachowanie poprawne. Testy strukturalne pisane pod kod sprawdzają, że kod robi to, co robi. Rozbieżności z kontraktem wyszły dopiero przy testach pisanych od strony dokumentacji i przy czytaniu kodu.
+Za najważniejszy wniosek z semestru uznajemy to, że wysokie pokrycie nie świadczy o poprawności. Od zajęć nr 4 zestaw ma 99,2% pokrycia gałęzi i 84% mutation score, a mimo to dwie usterki znalezione w sesji eksploracyjnej na zajęciach nr 1 były w nim zapisane jako zachowanie poprawne. Testy strukturalne pisaliśmy na podstawie kodu, więc utrwaliły jego zachowanie razem z błędami. Rozbieżności z kontraktem wyszły dopiero przy testach pisanych od strony dokumentacji i przy czytaniu kodu.
 
-Drugi wniosek: techniki się uzupełniają, a nie zastępują. Żadna kolumna tabeli #odnosnik(<macierz>) nie pokrywa wszystkich wierszy. Testy mutacyjne znalazły luki w danych testowych, których nie pokazały ani pokrycie, ani eksploracja. Analiza statyczna i przegląd kodu wskazały brak blokady, którego 20 przebiegów testu współbieżności nie ujawniło. Model Goel-Okumoto mówi, że na wspólnym zbiorze zostaje jeszcze około 16 usterek, więc nawet po tym wszystkim nie ma podstaw do uznania testowania za zakończone.
+Poszczególne techniki wykryły różne usterki i żadna nie zastępuje pozostałych. Żadna kolumna tabeli #odnosnik(<macierz>) nie pokrywa wszystkich wierszy. Testy mutacyjne znalazły luki w danych testowych, których nie pokazały ani pokrycie, ani eksploracja. Analiza statyczna i przegląd kodu wskazały brak blokady, którego 20 przebiegów testu współbieżności nie ujawniło. Model Goel-Okumoto mówi, że na wspólnym zbiorze zostaje jeszcze około 16 usterek, więc testowania nie można jeszcze uznać za zakończone.
 
-Trzeci wniosek dotyczy odporności: integrację z niestabilnym procesorem da się wzmocnić z zewnątrz, bez zmiany SUT. Retry zamienia chwilową niedostępność w opóźnienie, ale trwałej awarii nie usuwa. Następnym krokiem byłby circuit breaker.
+Integrację z niestabilnym procesorem płatności udało się wzmocnić bez zmiany SUT, przez funkcję owijającą w `odpornosc.py`. Retry zamienia chwilową niedostępność w opóźnienie, ale trwałej awarii nie usuwa. Następnym krokiem byłby circuit breaker.
 
 == Lista kontrolna
 
