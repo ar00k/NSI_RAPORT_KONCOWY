@@ -1,0 +1,26 @@
+
+== Naiwnie: BankSystem.przelew_zewnetrzny (p_awarii=0.6, seed=7)
+    saldo przed: 1000
+    próba 1: ProcesorNiedostepny
+    saldo po:    1000
+    wywołania procesora: 1 -> ProcesorNiedostepny wyszedł do klienta
+
+== Retry: odpornosc.przelew_z_ponawianiem (p_awarii=0.6, seed=7)
+    saldo przed: 1000
+    próba 1: ProcesorNiedostepny
+    backoff: czekam 1 s (w demo 0.1 s)
+    próba 2: ProcesorNiedostepny
+    backoff: czekam 2 s (w demo 0.2 s)
+    próba 3: zaksiegowano, REF000003
+    saldo po:    900
+    wywołania procesora: 3 -> przelew zaksięgowany
+
+== Retry przy trwałej awarii (p_awarii=1.0, seed=7)
+    saldo przed: 1000
+    próba 1: ProcesorNiedostepny
+    backoff: czekam 1 s (w demo 0.1 s)
+    próba 2: ProcesorNiedostepny
+    backoff: czekam 2 s (w demo 0.2 s)
+    próba 3: ProcesorNiedostepny
+    saldo po:    1000
+    wywołania procesora: 3 -> ProcesorNiedostepny wyszedł do klienta

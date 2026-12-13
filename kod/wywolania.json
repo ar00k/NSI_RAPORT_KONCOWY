@@ -1,0 +1,276 @@
+{
+  "linie": 250,
+  "log_linii": 22,
+  "wywolania": [
+    {
+      "nr": 1,
+      "opis": "utworz_konto A, saldo 1000",
+      "oczekiwane": "Konto A, saldo 1000, wlasciciel Anna Kowalska",
+      "faktyczne": "Konto 1234567895, saldo=1000, wlasciciel='Anna Kowalska'",
+      "awaria": false,
+      "przyczyna": null,
+      "dotkliwosc": null
+    },
+    {
+      "nr": 2,
+      "opis": "utworz_konto B, saldo 500",
+      "oczekiwane": "Konto B, saldo 500, wlasciciel Jan Nowak",
+      "faktyczne": "Konto 1111111119, saldo=500, wlasciciel='Jan Nowak'",
+      "awaria": false,
+      "przyczyna": null,
+      "dotkliwosc": null
+    },
+    {
+      "nr": 3,
+      "opis": "wplac(A, 100)",
+      "oczekiwane": "saldo A = 1100",
+      "faktyczne": "Decimal('1100')",
+      "awaria": false,
+      "przyczyna": null,
+      "dotkliwosc": null
+    },
+    {
+      "nr": 4,
+      "opis": "utworz_konto numer pusty",
+      "oczekiwane": "ValueError: Nieprawidlowy numer konta",
+      "faktyczne": "ValueError: Nieprawidlowy numer konta",
+      "awaria": false,
+      "przyczyna": null,
+      "dotkliwosc": null
+    },
+    {
+      "nr": 5,
+      "opis": "utworz_konto numer None",
+      "oczekiwane": "ValueError: Nieprawidlowy numer konta",
+      "faktyczne": "ValueError: Nieprawidlowy numer konta",
+      "awaria": false,
+      "przyczyna": null,
+      "dotkliwosc": null
+    },
+    {
+      "nr": 6,
+      "opis": "utworz_konto znaki specjalne",
+      "oczekiwane": "ValueError: Nieprawidlowy numer konta",
+      "faktyczne": "ValueError: Nieprawidlowy numer konta",
+      "awaria": false,
+      "przyczyna": null,
+      "dotkliwosc": null
+    },
+    {
+      "nr": 7,
+      "opis": "utworz_konto za krotki",
+      "oczekiwane": "ValueError: Nieprawidlowy numer konta",
+      "faktyczne": "ValueError: Nieprawidlowy numer konta",
+      "awaria": false,
+      "przyczyna": null,
+      "dotkliwosc": null
+    },
+    {
+      "nr": 8,
+      "opis": "utworz_konto zla suma kontrolna",
+      "oczekiwane": "ValueError: Nieprawidlowy numer konta",
+      "faktyczne": "ValueError: Nieprawidlowy numer konta",
+      "awaria": false,
+      "przyczyna": null,
+      "dotkliwosc": null
+    },
+    {
+      "nr": 9,
+      "opis": "utworz_konto z literami",
+      "oczekiwane": "ValueError: Nieprawidlowy numer konta",
+      "faktyczne": "ValueError: Nieprawidlowy numer konta",
+      "awaria": false,
+      "przyczyna": null,
+      "dotkliwosc": null
+    },
+    {
+      "nr": 10,
+      "opis": "utworz_konto numer jako int",
+      "oczekiwane": "ValueError: Nieprawidlowy numer konta",
+      "faktyczne": "ValueError: Nieprawidlowy numer konta",
+      "awaria": false,
+      "przyczyna": null,
+      "dotkliwosc": null
+    },
+    {
+      "nr": 11,
+      "opis": "utworz_konto C, wlasciciel pusty",
+      "oczekiwane": "Konto C powstaje, wlasciciel pusty, saldo 0",
+      "faktyczne": "Konto 0000000000, saldo=0, wlasciciel=''",
+      "awaria": false,
+      "przyczyna": null,
+      "dotkliwosc": null
+    },
+    {
+      "nr": 12,
+      "opis": "utworz_konto D, wlasciciel specjalny, saldo -50",
+      "oczekiwane": "Konto D powstaje, saldo -50 (opis nie odrzuca ujemnego salda startowego)",
+      "faktyczne": "Konto 2222222228, saldo=-50, wlasciciel=\"Robert'); DROP TABLE-- <script>\"",
+      "awaria": false,
+      "przyczyna": null,
+      "dotkliwosc": null
+    },
+    {
+      "nr": 13,
+      "opis": "utworz_konto duplikat A",
+      "oczekiwane": "ValueError: Konto 1234567895 juz istnieje",
+      "faktyczne": "ValueError: Konto {numer} juz istnieje",
+      "awaria": true,
+      "przyczyna": "Zły komunikat",
+      "dotkliwosc": "drobna"
+    },
+    {
+      "nr": 14,
+      "opis": "wplac(A, 0)",
+      "oczekiwane": "ValueError: Kwota wplaty musi byc dodatnia",
+      "faktyczne": "ValueError: Kwota wplaty musi byc dodatnia",
+      "awaria": false,
+      "przyczyna": null,
+      "dotkliwosc": null
+    },
+    {
+      "nr": 15,
+      "opis": "wplac(A, -100)",
+      "oczekiwane": "ValueError: Kwota wplaty musi byc dodatnia",
+      "faktyczne": "ValueError: Kwota wplaty musi byc dodatnia",
+      "awaria": false,
+      "przyczyna": null,
+      "dotkliwosc": null
+    },
+    {
+      "nr": 16,
+      "opis": "wplac(A, 'abc')",
+      "oczekiwane": "TypeError: Kwota musi byc liczba",
+      "faktyczne": "TypeError: Kwota musi byc liczba",
+      "awaria": false,
+      "przyczyna": null,
+      "dotkliwosc": null
+    },
+    {
+      "nr": 17,
+      "opis": "wplac(A, '')",
+      "oczekiwane": "TypeError: Kwota musi byc liczba",
+      "faktyczne": "TypeError: Kwota musi byc liczba",
+      "awaria": false,
+      "przyczyna": null,
+      "dotkliwosc": null
+    },
+    {
+      "nr": 18,
+      "opis": "wplac(A, 1e20)",
+      "oczekiwane": "wplata przyjeta, saldo rosnie o bardzo duza kwote",
+      "faktyczne": "Decimal('100000000000000001100')",
+      "awaria": false,
+      "przyczyna": null,
+      "dotkliwosc": null
+    },
+    {
+      "nr": 19,
+      "opis": "wplac(A, None)",
+      "oczekiwane": "TypeError: Kwota musi byc liczba",
+      "faktyczne": "TypeError: Kwota musi byc liczba",
+      "awaria": false,
+      "przyczyna": null,
+      "dotkliwosc": null
+    },
+    {
+      "nr": 20,
+      "opis": "wyplac(A, -1)",
+      "oczekiwane": "ValueError: Kwota wyplaty musi byc dodatnia",
+      "faktyczne": "ValueError: Kwota wyplaty musi byc dodatnia",
+      "awaria": false,
+      "przyczyna": null,
+      "dotkliwosc": null
+    },
+    {
+      "nr": 21,
+      "opis": "wyplac(A, 5001) ponad limit dzienny",
+      "oczekiwane": "ValueError: Przekroczono dzienny limit wyplat",
+      "faktyczne": "ValueError: Przekroczono dzienny limit wyplat",
+      "awaria": false,
+      "przyczyna": null,
+      "dotkliwosc": null
+    },
+    {
+      "nr": 22,
+      "opis": "wyplac z konta, ktorego nie ma",
+      "oczekiwane": "KontoNieIstnieje: Konto 9999999999 nie istnieje",
+      "faktyczne": "KontoNieIstnieje: Konto 9999999999 nie istnieje",
+      "awaria": false,
+      "przyczyna": null,
+      "dotkliwosc": null
+    },
+    {
+      "nr": 23,
+      "opis": "zablokuj A i wyplac(A, 10)",
+      "oczekiwane": "KontoZablokowane: Konto 1234567895 jest zablokowane",
+      "faktyczne": "KontoZablokowane: Konto 1234567895 jest zablokowane",
+      "awaria": false,
+      "przyczyna": null,
+      "dotkliwosc": null
+    },
+    {
+      "nr": 24,
+      "opis": "przelew(A do B, 50)",
+      "oczekiwane": "przelew wykonany, saldo B rosnie o 50",
+      "faktyczne": "Decimal('100000000000000001050')",
+      "awaria": false,
+      "przyczyna": null,
+      "dotkliwosc": null
+    },
+    {
+      "nr": 25,
+      "opis": "przelew(A do B, -10)",
+      "oczekiwane": "ValueError: Kwota przelewu musi byc dodatnia",
+      "faktyczne": "ValueError: Kwota przelewu musi byc dodatnia",
+      "awaria": false,
+      "przyczyna": null,
+      "dotkliwosc": null
+    },
+    {
+      "nr": 26,
+      "opis": "przelew(A do konta, ktorego nie ma, 10)",
+      "oczekiwane": "KontoNieIstnieje: Konto 9999999999 nie istnieje",
+      "faktyczne": "KeyError: '9999999999'",
+      "awaria": true,
+      "przyczyna": "Zły wyjątek",
+      "dotkliwosc": "poważna"
+    },
+    {
+      "nr": 27,
+      "opis": "przelew(A do B, 2000000) ponad limit 1000000",
+      "oczekiwane": "ValueError: kwota ponad limit 1000000",
+      "faktyczne": "ValueError: Przelew przekracza dzienny limit systemowy",
+      "awaria": false,
+      "przyczyna": null,
+      "dotkliwosc": null
+    },
+    {
+      "nr": 28,
+      "opis": "nalicz_odsetki(B, -10%, 1 miesiac)",
+      "oczekiwane": "odsetki policzone od ujemnej stopy, saldo B maleje",
+      "faktyczne": "Decimal('545.42')",
+      "awaria": false,
+      "przyczyna": null,
+      "dotkliwosc": null
+    },
+    {
+      "nr": 29,
+      "opis": "historia_w_okresie(A, dzis, dzis)",
+      "oczekiwane": "wpisy z dzisiaj (przedzial domkniety)",
+      "faktyczne": "[]",
+      "awaria": true,
+      "przyczyna": "Zły wynik",
+      "dotkliwosc": "poważna"
+    },
+    {
+      "nr": 30,
+      "opis": "przelew_zewnetrzny(B, 10), procesor zawsze niedostepny",
+      "oczekiwane": "ProcesorNiedostepny, saldo B bez zmian",
+      "faktyczne": "ProcesorNiedostepny: Zewnetrzny procesor platnosci nie odpowiada",
+      "awaria": false,
+      "przyczyna": null,
+      "dotkliwosc": null
+    }
+  ]
+}
